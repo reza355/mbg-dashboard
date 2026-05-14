@@ -25,7 +25,7 @@ function Dashboard({ briefData }) {
           </div>
           <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', textAlign: 'right' }}>
             <div>{data.dateRange}</div>
-            <div>Last updated: {data.lastUpdated}</div>
+            <div>Terakhir diperbarui: {data.lastUpdated}</div>
           </div>
         </div>
 
@@ -45,12 +45,12 @@ function Dashboard({ briefData }) {
 
       {/* Economic Context */}
       <div className="card">
-        <h2 className="card-title">Economic context: What's happening with program costs</h2>
-        
+        <h2 className="card-title">Konteks ekonomi: Yang terjadi dengan biaya program</h2>
+
         <div style={{ background: 'var(--color-warning-light)', border: '1px solid var(--color-border)', borderRadius: '6px', padding: '1rem', marginBottom: '1.5rem', color: 'var(--color-warning)' }}>
-          <p style={{ fontWeight: '500', margin: '0 0 0.5rem', fontSize: '12px' }}>⚠️ Price pressure impact</p>
+          <p style={{ fontWeight: '500', margin: '0 0 0.5rem', fontSize: '12px' }}>⚠️ Dampak tekanan harga</p>
           <p style={{ fontSize: '12px', margin: '0', lineHeight: '1.5' }}>
-            Food inflation has jumped to 7.2% YoY. Rice +8.5%, eggs +11.2%, fish +9.8%. Budget frozen at last year's allocation. This explains budget fairness criticism—our per-meal cost hasn't increased, but commodity costs have. We're cutting something or running thin in supplies.
+            Inflasi pangan melonjak ke 7,2% YoY. Beras +8,5%, telur +11,2%, ikan +9,8%. Anggaran dibekukan pada alokasi tahun lalu. Ini menjelaskan kritik keadilan anggaran—biaya per porsi kami tidak meningkat, tetapi biaya komoditas meningkat. Kami memotong sesuatu atau kekurangan pasokan.
           </p>
         </div>
 
@@ -67,7 +67,7 @@ function Dashboard({ briefData }) {
 
       {/* Operational Problems */}
       <div className="card">
-        <h2 className="card-title">Operational problems: Where the program is struggling</h2>
+        <h2 className="card-title">Masalah operasional: Di mana program mengalami kesulitan</h2>
         
         {data.problemRegions.map((region, idx) => (
           <div key={idx} className={`narrative-block ${region.severity}`}>
@@ -76,27 +76,27 @@ function Dashboard({ briefData }) {
             </p>
             <p className="narrative-text">{region.description}</p>
             <p style={{ fontSize: '11px', color: 'var(--color-text-secondary)', marginTop: '0.5rem', fontWeight: '500' }}>
-              Impact: {region.impact}
+              Dampak: {region.impact}
             </p>
           </div>
         ))}
 
         <div className="insight-highlight">
-          🔍 Key insight: Problem reports cluster in low-manpower regions. Sulawesi & East Java lack inspection capacity. When staffing is tight, quality lapses happen AND go unreported—until media catches it. This explains both the incidents and the sentiment patterns.
+          🔍 Wawasan kunci: Laporan masalah mengelompok di wilayah dengan SDM rendah. Sulawesi & Jawa Timur kekurangan kapasitas inspeksi. Ketika staf terbatas, penurunan kualitas terjadi DAN tidak dilaporkan—sampai media menangkapnya. Ini menjelaskan insiden dan pola sentimen.
         </div>
       </div>
 
       {/* Manpower Analysis */}
       <div className="card">
-        <h2 className="card-title">Operational capacity: Manpower by SPPG region</h2>
-        
+        <h2 className="card-title">Kapasitas operasional: SDM berdasarkan wilayah SPPG</h2>
+
         <table className="data-table">
           <thead>
             <tr>
-              <th>SPPG region</th>
-              <th>Inspection staff</th>
-              <th>Target schools</th>
-              <th>Ratio</th>
+              <th>Wilayah SPPG</th>
+              <th>Staf inspeksi</th>
+              <th>Sekolah target</th>
+              <th>Rasio</th>
               <th>Status</th>
             </tr>
           </thead>
@@ -113,7 +113,7 @@ function Dashboard({ briefData }) {
                     fontWeight: '500',
                     fontSize: '12px'
                   }}>
-                    {row.status === 'adequate' ? '✓ Adequate' : row.status === 'strained' ? '⚠️ Strained' : '🔴 Critical'}
+                    {row.status === 'adequate' ? '✓ Memadai' : row.status === 'strained' ? '⚠️ Tertekan' : '🔴 Kritis'}
                   </span>
                 </td>
               </tr>
@@ -122,13 +122,13 @@ function Dashboard({ briefData }) {
         </table>
 
         <div className="insight-highlight">
-          🔍 Capacity gap: East Java team (6 staff for 420 schools = 1:70 ratio) cannot maintain quality oversight. Sulawesi team (1:60 ratio) stretched thin. West Java (1:28) has breathing room. Staffing explains both incident clustering and media coverage patterns.
+          🔍 Kesenjangan kapasitas: Tim Jawa Timur (6 staf untuk 420 sekolah = rasio 1:70) tidak dapat mempertahankan pengawasan kualitas. Tim Sulawesi (rasio 1:60) sangat terbatas. Jawa Barat (1:28) memiliki ruang gerak. Kepegawaian menjelaskan pengelompokan insiden dan pola liputan media.
         </div>
       </div>
 
       {/* Narratives with Context */}
       <div className="card">
-        <h2 className="card-title">Narratives: Now with operational context</h2>
+        <h2 className="card-title">Naratif: Dengan konteks operasional</h2>
         
         {data.narratives.map((narrative, idx) => (
           <div key={idx}>
@@ -149,7 +149,7 @@ function Dashboard({ briefData }) {
 
       {/* Recommended Actions */}
       <div className="card">
-        <h2 className="card-title">Recommended actions (next 7 days)</h2>
+        <h2 className="card-title">Tindakan yang direkomendasikan (7 hari ke depan)</h2>
         
         {data.actions.map((action, idx) => (
           <div key={idx} className={`action-item ${action.priority}`}>

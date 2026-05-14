@@ -11,21 +11,21 @@ function App() {
     <div className="app">
       <nav className="navbar">
         <div className="nav-brand">
-          <h1>Narrative Intelligence Platform</h1>
+          <h1>Platform Intelijen Naratif</h1>
           <p className="subtitle">Program Makan Bergizi Gratis</p>
         </div>
         <div className="nav-links">
-          <button 
+          <button
             className={`nav-button ${currentView === 'dashboard' ? 'active' : ''}`}
             onClick={() => setCurrentView('dashboard')}
           >
-            Dashboard
+            Dasbor
           </button>
-          <button 
+          <button
             className={`nav-button ${currentView === 'upload' ? 'active' : ''}`}
             onClick={() => setCurrentView('upload')}
           >
-            Data Upload
+            Unggah Data
           </button>
         </div>
       </nav>
